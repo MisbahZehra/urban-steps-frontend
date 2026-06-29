@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-page="admin">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban steps | Admin Dashboard</title>
+  <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="admin-container">
+    <aside class="admin-sidebar">
+      <h2>Urban steps Admin</h2>
+      <nav>
+        <a href="/index.html">🌐 View Store</a>
+        <a href="#products-section" class="active" data-tab="products">👟 Add Product</a>
+        <a href="#manage-products-section" data-tab="manage-products">📦 Manage Products</a>
+        <a href="#users-section" data-tab="users">👤 Manage Users</a>
+        <a href="#orders-section" data-tab="orders">🧾 Orders</a>
+      </nav>
+    </aside>
+
+    <main class="admin-content">
+      <!-- ── ADD PRODUCT SECTION ── -->
+      <section id="products-section">
+        <h1>Add New Product Inventory</h1>
+
+        <form id="productForm" enctype="multipart/form-data">
+          <label>Product Image
+            <input type="file" id="productImage" accept=".jpg,.jpeg,.png,.webp,.gif" required>
+          </label>
+          <img id="imagePreview" style="max-width:200px; display:none; margin-top:8px;">
+
+          <label>Additional Images (upload one at a time, up to 4 extra)
+            <input type="file" id="productExtraImage" accept=".jpg,.jpeg,.png,.webp,.gif">
+            <button type="button" class="btn btn-secondary" id="addExtraImageBtn" style="margin-top:6px;">Add Image</button>
+          </label>
+          <div id="extraImagePreviews" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;"></div>
+          <input type="hidden" id="extraImageUrls" value="">
+
+          <label>Name
+            <input type="text" id="productName" placeholder="Product name" required>
+          </label>
+
+          <label>Description
+            <textarea id="productDescription" placeholder="Product description"></textarea>
+          </label>
+          <label>Colors (comma-separated, e.g. Red,Blue,Black)
+            <input type="text" id="productColors" placeholder="Red,Blue,Black">
+          </label>
+
+          <label>Sizes (comma-separated, e.g. 6,7,8,9,10)
+            <input type="text" id="productSizes" placeholder="6,7,8,9,10">
+          </label>
+
+          <label>Price
+            <input type="number" id="productPrice" placeholder="Price in PKR" step="1" required>
+          </label>
+
+          <label>Stock
+            <input type="number" id="productStock" placeholder="Stock quantity" value="10" required>
+          </label>
+
+          <label>Category
+            <select id="productCategory" required>
+              <option value="men">Men</option>
+              <option value="women">Women</option>
+              <option value="kids">Kids</option>
+            </select>
+          </label>
+
+          <label>Brand
+            <input type="text" id="productBrand" placeholder="Brand name">
+          </label>
+          <label><input type="checkbox" id="productFeatured"> Featured</label>
+          <label><input type="checkbox" id="productBestSeller"> Best Seller</label>
+          <label><input type="checkbox" id="productTrending"> Trending</label>
+          <label><input type="checkbox" id="productNewArrival"> New Arrival</label>
+
+          <button type="submit">Create Product</button>
+        </form>
+      </section>
+
+      <!-- ── MANAGE PRODUCTS SECTION ── -->
+      <section id="manage-products-section" style="display:none;">
+        <h1>Manage Products</h1>
+
+        <table class="admin-table" id="productsTable">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="productsTableBody">
+            <tr><td colspan="6">Loading products…</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ── USERS SECTION ── -->
+      <section id="users-section" style="display:none;">
+        <h1>Manage Users</h1>
+
+        <table class="admin-table" id="usersTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Admin</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody">
+            <tr><td colspan="7">Loading users…</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ── ORDERS SECTION ── -->
+      <section id="orders-section" style="display:none;">
+        <h1>All Orders</h1>
+        <div class="orders-table-wrapper">
+          <table class="admin-table" id="ordersTable">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>User</th>
+                <th>Phone</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Delivery Address</th>
+                <th>Products</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <tr><td colspan="9">Loading orders…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ── EDIT PRODUCT MODAL ── -->
+      <div class="modal" id="editProductModal" aria-hidden="true">
+        <div class="modal-card">
+          <h2>Edit Product</h2>
+          <form id="editProductForm" enctype="multipart/form-data">
+            <input type="hidden" id="editProductId">
+
+            <label>Product Image (leave empty to keep current)
+              <input type="file" id="editProductImage" accept=".jpg,.jpeg,.png,.webp,.gif">
+            </label>
+            <img id="editImagePreview" style="max-width:150px; margin-top:8px;">
+            <label>Additional Images (upload one at a time, up to 4 extra)
+              <input type="file" id="editExtraImage" accept=".jpg,.jpeg,.png,.webp,.gif">
+              <button type="button" class="btn btn-secondary" id="editAddExtraImageBtn" style="margin-top:6px;">Add Image</button>
+            </label>
+            <div id="editExtraImagePreviews" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;"></div>
+            <input type="hidden" id="editExtraImageUrls" value="">
+
+            <label>Name
+              <input type="text" id="editProductName" required>
+            </label>
+
+            <label>Description
+              <textarea id="editProductDescription"></textarea>
+            </label>
+            <label>Colors (comma-separated, e.g. Red,Blue,Black)
+              <input type="text" id="editProductColors" placeholder="Red,Blue,Black">
+            </label>
+            <label>Sizes (comma-separated, e.g. 6,7,8,9,10)
+              <input type="text" id="editProductSizes" placeholder="6,7,8,9,10">
+            </label>
+            <label>Price
+              <input type="number" id="editProductPrice" placeholder="Price in PKR" step="1" required>
+            </label>
+
+            <label>Stock
+              <input type="number" id="editProductStock" required>
+            </label>
+
+            <label>Category
+              <select id="editProductCategory" required>
+                <option value="men">Men</option>
+                <option value="women">Women</option>
+                <option value="kids">Kids</option>
+              </select>
+            </label>
+
+            <label>Brand
+              <input type="text" id="editProductBrand">
+            </label>
+            <label><input type="checkbox" id="editProductFeatured"> Featured</label>
+            <label><input type="checkbox" id="editProductBestSeller"> Best Seller</label>
+            <label><input type="checkbox" id="editProductTrending"> Trending</label>
+            <label><input type="checkbox" id="editProductNewArrival"> New Arrival</label>
+
+            <div class="modal-actions">
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+              <button type="button" class="btn btn-secondary" id="cancelEditProduct">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ── EDIT USER MODAL ── -->
+      <div class="modal" id="editUserModal" aria-hidden="true">
+        <div class="modal-card">
+          <h2>Edit User</h2>
+          <form id="editUserForm">
+            <input type="hidden" id="editUserId">
+
+            <label>Name
+              <input type="text" id="editUserName" required>
+            </label>
+
+            <label>Email
+              <input type="email" id="editUserEmail" required>
+            </label>
+
+            <label><input type="checkbox" id="editUserIsAdmin"> Admin</label>
+
+            <div class="modal-actions">
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+              <button type="button" class="btn btn-secondary" id="cancelEditUser">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="../js/admin.js" defer></script>
+</body>
+</html>

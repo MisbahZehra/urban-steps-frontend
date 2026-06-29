@@ -1,0 +1,74 @@
+@media (max-width: 1080px) {
+  .hero-grid,
+  .detail-grid,
+  .auth-grid,
+  .footer-grid,
+  .two-up {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .card {
+    grid-column: span 6;
+  }
+
+  .section-header,
+  .page-header,
+  .detail-head,
+  .cart-header,
+  .auth-head,
+  .dashboard-head {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar-inner {
+    gap: 12px;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    grid-column: span 12;
+  }
+
+  .hero-slider {
+    min-height: 560px;
+  }
+
+  .hero-copy {
+    inset: auto 18px 24px 18px;
+  }
+
+  .slider-dots {
+    left: 18px;
+    bottom: 18px;
+  }
+
+  .hero-controls {
+    right: 18px;
+    bottom: 18px;
+  }
+
+  .cart-item {
+    grid-template-columns: 72px 1fr;
+  }
+
+  .cart-item .cart-actions {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom,
+  .switch-row,
+  .toggle-row {
+    align-items: start;
+    flex-direction: column;
+  }
+}
